@@ -11,6 +11,14 @@ const tel = n => "tel:" + String(n||"").replace(/[^\d+]/g,"");
 const typeLabel = t => ({announcement:"Announcement",activity:"Activity",advisory:"Advisory"}[t]||t);
 const initials = n => { const w=String(n||"").replace(/^(Hon\.|Ms\.|Mr\.|Mrs\.)\s*/,"").split(/\s+/).filter(Boolean); return ((w[0]||"")[0]||"")+((w[w.length-1]||"")[0]||""); };
 
+/* page photos come from the Gallery (managed in the admin panel) */
+const BG_WORDS={assembly1:"Assembly",assembly2:"Assembly",kape1:"Kapehan",edu1:"Educational",parade1:"parade",drrm1:"DRRM",flag1:"Flag"};
+function pickImg(key){
+  const w=(BG_WORDS[key]||"").toLowerCase();
+  const hits=GALLERY.filter(g=>w && String(g.cap).toLowerCase().includes(w));
+  const n=key.endsWith("2")?1:0;
+  return (hits[n]||hits[0]||GALLERY[0]||{}).src || IMG[key];
+}
 function layout(){
   const top = document.getElementById("top");
   if(top) top.innerHTML = `
@@ -38,7 +46,7 @@ function layout(){
     <div class="copy"><span>© ${new Date().getFullYear()} Barangay Satan, Shariff Aguak, Maguindanao del Sur. All rights reserved.</span><span><a href="admin.html" style="display:inline">Admin</a></span></div>
   </div></footer>
   <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box" id="modalBox"></div></div>`;
-  document.querySelectorAll("[data-bg]").forEach(el=>{ const u=IMG[el.dataset.bg]; if(u) el.style.backgroundImage=`url('${u}')`; });
+  document.querySelectorAll("[data-bg]").forEach(el=>{ const u=pickImg(el.dataset.bg); if(u) el.style.backgroundImage=`url('${u}')`; });
 }
 
 function postCard(p){
