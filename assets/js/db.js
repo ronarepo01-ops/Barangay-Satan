@@ -5,10 +5,11 @@ var DATA_READY = (async function () {
   sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   try {
     const q = (t, o, asc = true) => sb.from(t).select("*").order(o, { ascending: asc });
-    const [s, p, g, pr, of, h, si] = await Promise.all([
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 6000));
+    const [s, p, g, pr, of, h, si] = await Promise.race([timeout, Promise.all([
       sb.from("settings").select("*"), q("posts", "post_date", false), q("gallery", "sort"),
       q("programs", "sort"), q("officials", "sort"), q("hotlines", "sort"), q("sitios", "sort")
-    ]);
+    ])]);
     if ([s, p, g, pr, of, h, si].some(r => r.error)) throw new Error("load failed");
     if (!p.data.length && !s.data.length) return false; // not yet imported — keep built-in content
     s.data.forEach(r => { SETTINGS[r.key] = r.value; });
