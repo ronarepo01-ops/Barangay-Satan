@@ -19,6 +19,25 @@ function pickImg(key){
   const n=key.endsWith("2")?1:0;
   return (hits[n]||hits[0]||GALLERY[0]||{}).src || IMG[key];
 }
+/* mobile menu (slide-in drawer) */
+function drawerHTML(){
+  return `<div class="drawer-bg" id="drawerBg" onclick="closeMenu()"></div>
+  <aside class="mdrawer" id="mdrawer" aria-hidden="true" aria-label="Menu">
+    <div class="md-top"><a class="brand" href="index.html"><img src="assets/img/seal.png" alt=""><span><b>Barangay Satan</b><small>Shariff Aguak</small></span></a>
+      <button class="md-x" onclick="closeMenu()" aria-label="Close menu">×</button></div>
+    <div class="md-label">Menu</div>
+    <nav class="md-nav">${PAGES.map(([h,t])=>`<a href="${h}" class="${h===here?'on':''}">${t}<span>›</span></a>`).join("")}</nav>
+    <div class="md-foot">
+      <a class="md-call" href="${tel(CONTACT.tel)}">📞 Tawagan ang Barangay<small>${esc(CONTACT.tel)}</small></a>
+      <a class="md-hot" href="hotlines.html">Emergency Hotlines</a>
+      <p>Serbisyong tapat para sa bawat isa</p>
+    </div>
+  </aside>`;
+}
+function openMenu(){ document.body.classList.add("menu-open"); document.getElementById("mdrawer").setAttribute("aria-hidden","false"); }
+function closeMenu(){ document.body.classList.remove("menu-open"); const d=document.getElementById("mdrawer"); if(d) d.setAttribute("aria-hidden","true"); }
+document.addEventListener("keydown", e => { if(e.key==="Escape") closeMenu(); });
+
 function layout(){
   const top = document.getElementById("top");
   if(top) top.innerHTML = `
@@ -29,9 +48,9 @@ function layout(){
   <header class="site"><div class="wrap">
     <a class="brand" href="index.html"><img src="assets/img/seal.png" alt="Barangay Satan Official Seal">
       <span><b>Barangay Satan</b><small>Shariff Aguak · Maguindanao del Sur</small></span></a>
-    <button class="menu-btn" onclick="document.querySelector('nav.main').classList.toggle('open')">Menu</button>
+    <button class="menu-btn" onclick="openMenu()" aria-label="Open menu"><span class="bars"><i></i><i></i><i></i></span>Menu</button>
     <nav class="main">${PAGES.map(([h,t])=>`<a href="${h}" class="${h===here?'active':''}">${t}</a>`).join("")}</nav>
-  </div></header>`;
+  </div></header>${drawerHTML()}`;
   const foot = document.getElementById("foot");
   const hot = HOTLINES.filter(h=>h.mobile).slice(0,4);
   if(foot) foot.innerHTML = `
