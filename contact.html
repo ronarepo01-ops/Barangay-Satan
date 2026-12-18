@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | Barangay Satan</title>
+<meta name="description" content="Contact the Office of the Punong Barangay of Barangay Satan, Sitio Itil, Shariff Aguak, Maguindanao del Sur.">
+<meta property="og:title" content="Contact | Barangay Satan"><meta property="og:description" content="Contact the Office of the Punong Barangay of Barangay Satan, Sitio Itil, Shariff Aguak, Maguindanao del Sur."><meta property="og:image" content="assets/img/seal.png">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="top"></div>
+<section class="page-head"><div class="bg" data-bg="flag1"></div><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Contact</div><h1>Contact the Barangay</h1><p>Visit, call or message the Office of the Punong Barangay. Bukas po kami para sa inyo.</p></div></section>
+
+<section class="block"><div class="wrap split" style="align-items:stretch">
+  <div>
+    <div class="contact-list" id="cl"></div>
+    <form class="msg panel" style="margin-top:22px" onsubmit="event.preventDefault();sendMsg(this)">
+      <h2 style="font-size:18px">Send a message</h2>
+      <div class="two"><input name="n" placeholder="Your name" required><input name="p" placeholder="Mobile number"></div>
+      <textarea name="m" rows="4" placeholder="Your message or concern" required></textarea>
+      <button class="btn btn-primary" type="submit">Send via Email</button>
+    </form>
+  </div>
+  <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Barangay+Satan,+Shariff+Aguak,+Maguindanao+del+Sur&z=13&output=embed"></iframe>
+</div></section>
+<div id="foot"></div>
+<script src="assets/js/vendor/supabase.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/main.js"></script>
+<script>onData(()=>{
+document.getElementById("cl").innerHTML=`<div><small>Address</small><b>${esc(CONTACT.address)}</b></div>
+<div><small>Telephone</small><a href="${tel(CONTACT.tel)}">${esc(CONTACT.tel)}</a></div>
+<div><small>Mobile</small><a href="${tel(CONTACT.mobile)}">${esc(CONTACT.mobile)}</a>${CONTACT.mobile2?` · <a href="${tel(CONTACT.mobile2)}">${esc(CONTACT.mobile2)}</a>`:""}</div>
+<div><small>Email</small><a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></div>
+<div><small>Facebook / Messenger</small><a href="${esc(FB)}" target="_blank" rel="noopener">Barangay Satan ↗</a></div>
+<div><small>Hours</small><b>${esc(CONTACT.hours)}</b></div>`;
+function sendMsg(f){location.href=`mailto:${CONTACT.email}?subject=${encodeURIComponent("Message from "+f.n.value)}&body=${encodeURIComponent(f.m.value+"\n\n"+f.n.value+" "+f.p.value)}`;}
+});</script>
+</body>
+</html>

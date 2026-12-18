@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About | Barangay Satan</title>
+<meta name="description" content="About Barangay Satan, Shariff Aguak, Maguindanao del Sur — profile, sitios, officials and official seal.">
+<meta property="og:title" content="About | Barangay Satan"><meta property="og:description" content="About Barangay Satan, Shariff Aguak, Maguindanao del Sur — profile, sitios, officials and official seal."><meta property="og:image" content="assets/img/seal.png">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="top"></div>
+<section class="page-head"><div class="bg" data-bg="assembly2"></div><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / About</div><h1>About Barangay Satan</h1><p>Participatory, progressive and people-centered — serving every family in our five sitios.</p></div></section>
+
+<section class="block"><div class="wrap split">
+  <div class="prose">
+    <div class="eyebrow" style="color:var(--green)">Barangay Profile</div>
+    <h2 style="font-size:28px;font-weight:800;margin:6px 0 14px">Sama-sama sa pagbabago</h2>
+    <p>Barangay Satan is one of the 13 barangays of the Municipality of Shariff Aguak (Maganoy), Maguindanao del Sur, BARMM. The Barangay Hall and the Barangay Health Station (Purok) serve as the community's main venues for assemblies, registrations, health sessions and program payouts.</p>
+    <p>Guided by the motto <b>"Participatory · Progressive · People-centered"</b> and the promise of <b>"Serbisyong tapat para sa bawat isa,"</b> the barangay government (BLGU-Satan) works hand in hand with residents, Purok and Sitio leaders, BPATs, SK officials, the women's and youth sectors, and partner agencies.</p>
+    <h3>Partners in service</h3>
+    <ul class="list-check">
+      <li>MSSD-BARMM, DSWD and MSWO–Shariff Aguak — 4Ps, Walang Gutom, UPLIFT and Social Pension</li>
+      <li>MILG-BARMM, PDRRMO & MDRRMO — disaster risk reduction and preparedness</li>
+      <li>Municipal Police Station, Fire Station & AFP — peace and order</li>
+      <li>LGU Shariff Aguak, RHU and the Municipal Civil Registrar</li>
+    </ul>
+  </div>
+  <img src="" id="abImg" alt="" style="aspect-ratio:4/5;object-fit:cover;width:100%">
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Our Community</div><h2>The five sitios of Barangay Satan</h2></div></div>
+  <div class="grid g3" id="sitios"></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Barangay Officials & Workers</div><h2>The people serving you</h2></div></div>
+  <div class="grid g4" id="offs"></div>
+  <p class="note" style="margin-top:20px">Barangay Kagawad, SK officials, Barangay Secretary and other staff will be listed here once their names and photos are provided by the barangay office.</p>
+</div></section>
+
+<section class="block alt"><div class="wrap split">
+  <img src="assets/img/seal.png" alt="Barangay Satan Official Seal" style="max-width:380px;margin:0 auto">
+  <div class="prose">
+    <div class="eyebrow" style="color:var(--green)">Official Seal</div>
+    <h2 style="font-size:28px;font-weight:800;margin:6px 0 14px">A seal rooted in the land</h2>
+    <p>The official seal of Barangay Satan shows the crescent moon and two stars framing four scenes of local livelihood — banana, coconut and corn farming, and a farmer planting rice — reflecting a community built on agriculture and faith.</p>
+    <p>Its green and yellow colors carry through this website as the barangay's identity.</p>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="memoriam"><p>Inna lillahi wa inna ilayhi rajiun</p><p style="margin-top:10px">In loving memory of</p><b>Barangay Kagawad Theng Montawal Omar</b><b>Hadja Zubaina Namli Abdulrahman-Malaguial</b></div>
+</div></section>
+<div id="foot"></div>
+<script src="assets/js/vendor/supabase.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/main.js"></script>
+<script>onData(()=>{document.getElementById("abImg").src=IMG.flag1;
+document.getElementById("sitios").innerHTML=SITIOS.map((x,i)=>`<div class="sitio"><i>${i+1}</i><div><b>${esc(x.name)}</b><small>${esc(x.note)}</small></div></div>`).join("")+`<div class="sitio"><i>✦</i><div><b>BHS-Satan (Purok)</b><small>Barangay Health Station & main venue</small></div></div>`;
+document.getElementById("offs").innerHTML=OFFICIALS.map((o,i)=>`<div class="person ${i===0?"lead":""}">${o.photo?`<div class="av" style="background:url('${o.photo}') center/cover"></div>`:`<div class="av">${esc(initials(o.name))}</div>`}<b>${esc(o.name)}</b><small>${esc(o.position)}</small></div>`).join("");
+});</script>
+</body>
+</html>

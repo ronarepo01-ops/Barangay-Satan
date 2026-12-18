@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programs & Services | Barangay Satan</title>
+<meta name="description" content="Programs and services available to residents of Barangay Satan: BBMP, 4Ps, Walang Gutom, UPLIFT, Social Pension, RBI, DRRM and more.">
+<meta property="og:title" content="Programs & Services | Barangay Satan"><meta property="og:description" content="Programs and services available to residents of Barangay Satan: BBMP, 4Ps, Walang Gutom, UPLIFT, Social Pension, RBI, DRRM and more."><meta property="og:image" content="assets/img/seal.png">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="top"></div>
+<section class="page-head"><div class="bg" data-bg="edu1"></div><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Programs</div><h1>Programs & Services</h1><p>Government programs and barangay services that Barangay Satan helps bring to every household.</p></div></section>
+
+<section class="block"><div class="wrap"><div class="grid g2" id="prog"></div></div></section>
+<section class="block alt"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Mga Paalala</div><h2>What to bring</h2><p>Common requirements mentioned in barangay announcements.</p></div></div>
+  <div class="grid g3">
+    <div class="hot"><h3>Payouts (UPLIFT, Senior Citizen)</h3><p style="font-size:14px;color:var(--muted)">Valid ID and photocopies (back to back). Senior Citizens: Senior Citizen ID and National ID, 6 copies. DSWD forms when required.</p></div>
+    <div class="hot"><h3>4Ps Validation</h3><p style="font-size:14px;color:var(--muted)">National ID is required during final validation and biometric registration. Bring a photocopy.</p></div>
+    <div class="hot"><h3>PSA Birth Certificate</h3><p style="font-size:14px;color:var(--muted)">Any valid government ID or your green birth certificate. Claim at the Municipal Civil Registrar, Mon–Thu, 10 AM–12 NN.</p></div>
+  </div>
+</div></section>
+<div id="foot"></div>
+<script src="assets/js/vendor/supabase.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/main.js"></script>
+<script>onData(()=>{
+const PR=PROGRAMS;
+document.getElementById("prog").innerHTML=PR.map(p=>`<div class="card">${p.img?`<div class="ph" style="background-image:url('${p.img}')"></div>`:`<div class="ph noimg"><img src="assets/img/seal.png" alt=""></div>`}<div class="bd"><div class="meta"><span class="tag">${esc(p.category||"")}</span></div><h3>${esc(p.title)}</h3><p style="-webkit-line-clamp:unset">${esc(p.desc)}</p></div></div>`).join("");
+});</script>
+</body>
+</html>

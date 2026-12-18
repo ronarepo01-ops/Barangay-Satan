@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery | Barangay Satan</title>
+<meta name="description" content="Photos of activities, programs and events in Barangay Satan, Shariff Aguak.">
+<meta property="og:title" content="Gallery | Barangay Satan"><meta property="og:description" content="Photos of activities, programs and events in Barangay Satan, Shariff Aguak."><meta property="og:image" content="assets/img/seal.png">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="top"></div>
+<section class="page-head"><div class="bg" data-bg="parade1"></div><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Gallery</div><h1>Gallery</h1><p>Mga kaganapan — activities, programs and community events in Barangay Satan.</p></div></section>
+
+<section class="block"><div class="wrap">
+  <div class="filters" id="gf"><button class="on" data-t="all">All</button><button data-t="Programs">Programs</button><button data-t="Health">Health</button><button data-t="Community">Community</button><button data-t="Safety">Safety</button></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+<div class="lightbox" id="lb" onclick="if(event.target===this)closeLB()"><button class="x" onclick="closeLB()">×</button><button class="nv pv" onclick="stepLB(-1)">‹</button><img alt=""><p></p><button class="nv nx" onclick="stepLB(1)">›</button></div>
+<div id="foot"></div>
+<script src="assets/js/vendor/supabase.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/main.js"></script>
+<script>onData(()=>{
+function drawG(t){LB=GALLERY.filter(g=>t==="all"||g.tag===t);document.getElementById("gal").innerHTML=LB.map((g,i)=>`<figure onclick="openLB(${i})"><img src="${g.src}" alt="${g.cap}" loading="lazy"><figcaption>${g.cap} · ${g.date}</figcaption></figure>`).join("");}
+document.querySelectorAll("#gf button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#gf button").forEach(x=>x.classList.remove("on"));b.classList.add("on");drawG(b.dataset.t);});
+document.addEventListener("keydown",e=>{if(!document.getElementById("lb").classList.contains("on"))return;if(e.key==="ArrowRight")stepLB(1);if(e.key==="ArrowLeft")stepLB(-1);});
+drawG("all");
+});</script>
+</body>
+</html>

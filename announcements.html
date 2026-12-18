@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Announcements | Barangay Satan</title>
+<meta name="description" content="Latest pasabot, announcements, advisories and activities from Barangay Satan, Shariff Aguak.">
+<meta property="og:title" content="Announcements | Barangay Satan"><meta property="og:description" content="Latest pasabot, announcements, advisories and activities from Barangay Satan, Shariff Aguak."><meta property="og:image" content="assets/img/seal.png">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="top"></div>
+<section class="page-head"><div class="bg" data-bg="kape1"></div><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Announcements</div><h1>Pasabot & Announcements</h1><p>Payouts, registrations, schedules, advisories and activity updates from the Office of the Punong Barangay.</p></div></section>
+
+<section class="block"><div class="wrap">
+  <div class="filters" id="flt">
+    <button class="on" data-t="all">All</button><button data-t="announcement">Announcements</button><button data-t="activity">Activities</button><button data-t="advisory">Advisories</button>
+  </div>
+  <input id="q" placeholder="Search announcements (e.g. payout, 4Ps, RBI)…" style="margin-bottom:24px">
+  <div class="grid g3" id="list"></div>
+  <p class="note" style="margin-top:28px">For privacy, lists of beneficiary names are not published on this website. Please check the Barangay Hall, the official Facebook page, or call (064) 442-0287.</p>
+</div></section>
+<div id="foot"></div>
+<script src="assets/js/vendor/supabase.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/main.js"></script>
+<script>onData(()=>{
+let T="all";const L=document.getElementById("list"),Q=document.getElementById("q");
+function draw(){const q=Q.value.toLowerCase();renderPosts(L,allPosts().filter(p=>(T==="all"||p.type===T)&&(p.title+p.body).toLowerCase().includes(q)));}
+document.querySelectorAll("#flt button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#flt button").forEach(x=>x.classList.remove("on"));b.classList.add("on");T=b.dataset.t;draw();});
+Q.oninput=draw;draw();
+const h=location.hash.slice(1); if(h) openPost(h);
+});</script>
+</body>
+</html>

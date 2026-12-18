@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emergency Hotlines | Barangay Satan</title>
+<meta name="description" content="Emergency hotlines for Barangay Satan and Shariff Aguak: BDRRMO, health station, MDRRMO, fire, police, RHU and AFP.">
+<meta property="og:title" content="Emergency Hotlines | Barangay Satan"><meta property="og:description" content="Emergency hotlines for Barangay Satan and Shariff Aguak: BDRRMO, health station, MDRRMO, fire, police, RHU and AFP."><meta property="og:image" content="assets/img/seal.png">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="top"></div>
+<section class="page-head"><div class="bg" data-bg="drrm1"></div><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Hotlines</div><h1>Emergency Hotlines</h1><p>Together for a safer Barangay Satan. Paki-save po ang mga numerong ito sa inyong phone.</p></div></section>
+
+<section class="block"><div class="wrap">
+  <div class="emerg"><div><small style="font-weight:700;letter-spacing:1.4px;text-transform:uppercase">Barangay Satan Telephone</small><br><b>Safety · Quick Response · Stronger Community</b></div><a href="tel:0644420287">(064) 442-0287</a></div>
+  <h2 style="font-size:22px;margin:44px 0 18px">Barangay Satan</h2><div class="grid g3" id="hb"></div>
+  <h2 style="font-size:22px;margin:44px 0 18px">Municipality of Shariff Aguak</h2><div class="grid g3" id="hm"></div>
+  <p class="note" style="margin-top:28px">Always ready, always here for our people. Numbers are from the barangay's official Emergency Hotlines advisory (September 2026).</p>
+</div></section>
+<div id="foot"></div>
+<script src="assets/js/vendor/supabase.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/main.js"></script>
+<script>onData(()=>{
+const card=(h,i)=>`<div class="hot ${i===0&&h.group==="Barangay"?"primary":""}"><h3>${h.name}</h3>
+${h.mobile?`<div class="row"><span>Mobile</span><a href="${tel(h.mobile)}">${h.mobile}</a></div>`:""}
+${h.tel?`<div class="row"><span>Telephone</span><a href="${tel(h.tel)}">${h.tel}</a></div>`:""}
+${h.email?`<div class="row"><span>Email</span><a href="mailto:${h.email}">${h.email}</a></div>`:""}
+${!h.mobile&&!h.tel&&!h.email?`<div class="row"><span>Contact</span><span>Number to follow</span></div>`:""}</div>`;
+document.getElementById("hb").innerHTML=HOTLINES.filter(h=>h.group==="Barangay").map(card).join("");
+document.getElementById("hm").innerHTML=HOTLINES.filter(h=>h.group==="Municipal").map(card).join("");
+});</script>
+</body>
+</html>

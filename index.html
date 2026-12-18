@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barangay Satan | Shariff Aguak, Maguindanao del Sur</title>
+<meta name="description" content="Official website of Barangay Satan, Shariff Aguak, Maguindanao del Sur — announcements, programs, activities and emergency hotlines.">
+<meta property="og:title" content="Barangay Satan | Shariff Aguak, Maguindanao del Sur"><meta property="og:description" content="Official website of Barangay Satan, Shariff Aguak, Maguindanao del Sur — announcements, programs, activities and emergency hotlines."><meta property="og:image" content="assets/img/seal.png">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="top"></div>
+<section class="hero"><div class="bg" id="heroBg"></div><div class="wrap">
+  <div>
+    <div class="id"><img src="assets/img/seal.png" alt="Barangay Satan Official Seal"><span><b>Office of the Punong Barangay</b>Shariff Aguak · Maguindanao del Sur · BARMM</span></div>
+    <h1 id="heroH"></h1>
+    <p class="lead" id="heroP"></p>
+    <div class="cta"><a class="btn btn-primary" style="background:var(--yellow);color:#1b2a1f" href="announcements.html">View Announcements</a><a class="btn btn-ghost" href="hotlines.html">Emergency Hotlines</a></div>
+  </div>
+  <div id="feat"></div>
+</div></section>
+<div class="wrap"><div class="quick">
+  <div><small>Barangay Hotline</small><b><a href="tel:0644420287">(064) 442-0287</a></b></div>
+  <div><small>Mobile</small><b><a href="tel:09973715449">0997-371-5449</a></b></div>
+  <div><small>Office</small><b>Always open</b></div>
+  <div><small>Location</small><b>Sitio Itil, Satan</b></div>
+</div></div>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Pasabot / Announcements</div><h2>Latest from the barangay</h2></div><a class="link" href="announcements.html">All announcements →</a></div>
+  <div class="news"><div id="nBig"></div><div class="side" id="nSide"></div></div>
+</div></section>
+
+<div class="wrap"><div class="nums">
+  <div><b>5</b><span>Sitios served</span></div>
+  <div><b>₱20K</b><span>Educational aid per student (BBMP)</span></div>
+  <div><b>10</b><span>Emergency hotlines</span></div>
+  <div><b>1 of 13</b><span>Barangays of Shariff Aguak</span></div>
+</div></div>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Programs & Services</div><h2>Serbisyo para sa ka-barangay</h2><p>Programs the barangay brings closer to every household, with national and regional partners.</p></div><a class="link" href="programs.html">See all programs →</a></div>
+  <div class="grid g4" id="ptiles"></div>
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="lead-band"><div class="ph" id="leadPh"></div><div class="in">
+    <div class="eyebrow" style="color:var(--green)">Leadership</div>
+    <h2 id="ldN"></h2><div class="role" id="ldR"></div><div id="ldB"></div>
+    <a class="btn btn-line" href="about.html" style="margin-top:22px">About the barangay</a>
+  </div></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Gallery</div><h2>Mga kaganapan sa barangay</h2></div><a class="link" href="gallery.html">Open gallery →</a></div>
+  <div class="bento" id="bento"></div>
+</div></section>
+
+<section class="block" style="padding-top:0"><div class="wrap">
+  <div class="band"><div><h3>Stay updated on Facebook</h3><p>Follow our official page for real-time pasabot, payouts and advisories.</p></div>
+  <a class="btn" href="" id="fbBtn" target="_blank" rel="noopener">Follow Barangay Satan ↗</a></div>
+</div></section>
+<div id="foot"></div>
+<script src="assets/js/vendor/supabase.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/main.js"></script>
+<script>onData(()=>{
+document.getElementById("heroBg").style.backgroundImage=`url('${SETTINGS.hero_image}')`;
+const ht=SETTINGS.hero_title||"";const cut=ht.lastIndexOf("Barangay Satan");document.getElementById("heroH").innerHTML=cut>=0?esc(ht.slice(0,cut))+"<em>"+esc(ht.slice(cut))+"</em>":esc(ht);
+document.getElementById("heroP").textContent=SETTINGS.hero_subtitle||"";
+document.querySelectorAll(".quick b")[0].innerHTML=`<a href="${tel(CONTACT.tel)}">${esc(CONTACT.tel)}</a>`;document.querySelectorAll(".quick b")[1].innerHTML=`<a href="${tel(CONTACT.mobile)}">${esc(CONTACT.mobile)}</a>`;document.querySelectorAll(".quick b")[2].textContent=CONTACT.hours;
+document.getElementById("fbBtn").href=FB;
+const P=allPosts(), F=P.find(p=>p.type==="announcement"&&p.when)||P[0];
+document.getElementById("feat").innerHTML=`<div class="feat" onclick="openPost('${F.id}')"><div class="ph" style="background-image:url('${F.img||IMG.cover}')"></div><div class="in"><small>Featured Pasabot</small><h3>${esc(F.title)}</h3><div class="facts"><div><span>When</span><b>${esc(F.when||fmt(F.date))}</b></div><div><span>Where</span><b>${esc(F.where||"Barangay Satan")}</b></div></div></div></div>`;
+const rest=P.filter(p=>p.id!==F.id), B=rest.find(p=>p.img)||rest[0];
+document.getElementById("nBig").innerHTML=`<article class="big" onclick="openPost('${B.id}')"><div class="ph" style="background-image:url('${B.img}')"></div><div class="in"><div class="meta"><span class="tag ${B.type}">${typeLabel(B.type)}</span><span>${fmt(B.date)}</span></div><h3>${esc(B.title)}</h3><p>${esc(B.body.split(String.fromCharCode(10))[0].slice(0,220))}…</p></div></article>`;
+document.getElementById("nSide").innerHTML=rest.filter(p=>p.id!==B.id).slice(0,5).map(p=>{const d=new Date(p.date+"T00:00:00");return `<div class="nrow" onclick="openPost('${p.id}')"><div class="d"><b>${d.getDate()}</b><span>${d.toLocaleString("en",{month:"short"})}</span></div><div><span class="tag ${p.type}">${typeLabel(p.type)}</span><h4>${esc(p.title)}</h4></div></div>`}).join("");
+const PT=(PROGRAMS.filter(x=>x.featured).length?PROGRAMS.filter(x=>x.featured):PROGRAMS).slice(0,4);
+document.getElementById("ptiles").innerHTML=PT.map(t=>`<a class="ptile" href="programs.html" style="background-image:url('${t.img||SETTINGS.hero_image}')"><div><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3><p>${esc(String(t.desc||"").slice(0,90))}${String(t.desc||"").length>90?"…":""}</p></div></a>`).join("");
+document.getElementById("leadPh").style.backgroundImage=`url('${SETTINGS.leader_photo}')`;document.getElementById("ldN").textContent=SETTINGS.leader_name;document.getElementById("ldR").textContent=SETTINGS.leader_role;document.getElementById("ldB").innerHTML=String(SETTINGS.leader_bio||"").split(String.fromCharCode(10)).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("");
+document.getElementById("bento").innerHTML=GALLERY.filter((_,i)=>i%6===0).slice(0,5).map(g=>g.src).map(u=>`<a href="gallery.html" style="background-image:url('${u}')"></a>`).join("");
+});</script>
+</body>
+</html>
