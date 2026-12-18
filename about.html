@@ -61,7 +61,7 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/db.js"></script>
 <script src="assets/js/main.js"></script>
-<script>onData(()=>{document.getElementById("abImg").src=IMG.flag1;
+<script>onData(()=>{document.getElementById("abImg").src=pickImg("flag1");
 document.getElementById("sitios").innerHTML=SITIOS.map((x,i)=>`<div class="sitio"><i>${i+1}</i><div><b>${esc(x.name)}</b><small>${esc(x.note)}</small></div></div>`).join("")+`<div class="sitio"><i>✦</i><div><b>BHS-Satan (Purok)</b><small>Barangay Health Station & main venue</small></div></div>`;
 document.getElementById("offs").innerHTML=OFFICIALS.map((o,i)=>`<div class="person ${i===0?"lead":""}">${o.photo?`<div class="av" style="background:url('${o.photo}') center/cover"></div>`:`<div class="av">${esc(initials(o.name))}</div>`}<b>${esc(o.name)}</b><small>${esc(o.position)}</small></div>`).join("");
 });</script>
