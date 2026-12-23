@@ -182,7 +182,7 @@ var GALLERY = [
 ];
 
 var HOTLINES = [
-  { name:"Office of the Punong Barangay", mobile:"0997-371-5449", tel:"(064) 442-0287", email:"brgysatanshariffaguakmag@gmail.com", group:"Barangay" },
+  { name:"Office of the Punong Barangay", mobile:"0917-183-5088", tel:"(064) 442-0287", email:"brgysatanshariffaguakmag@gmail.com", group:"Barangay" },
   { name:"BDRRMO – Satan", mobile:"0997-371-5449", tel:"(064) 442-0287", email:"brgysatanshariffaguakmag@gmail.com", group:"Barangay" },
   { name:"Barangay Satan Health Station", mobile:"0997-350-0306", email:"barangaysatanhealthstation@gmail.com", group:"Barangay" },
   { name:"MDRRMO – Shariff Aguak", mobile:"0936-029-4112", email:"mdrrmoshariffaguak@gmail.com", group:"Municipal" },
@@ -227,6 +227,10 @@ var SETTINGS = {
  hero_image:IMG.assembly1,
  tel:CONTACT.tel, mobile:CONTACT.mobile, mobile2:CONTACT.mobile2, email:CONTACT.email,
  address:CONTACT.address, hours:CONTACT.hours, facebook:FB,
+ about_heading:"Sama-sama sa pagbabago",
+ about_text:"Barangay Satan is one of the 13 barangays of the Municipality of Shariff Aguak (Maganoy), Maguindanao del Sur, BARMM. The Barangay Hall and the Barangay Health Station (Purok) serve as the community's main venues for assemblies, registrations, health sessions and program payouts.\nGuided by the motto \"Participatory · Progressive · People-centered\" and the promise of \"Serbisyong tapat para sa bawat isa,\" the barangay government (BLGU-Satan) works hand in hand with residents, Purok and Sitio leaders, BPATs, SK officials, the women's and youth sectors, and partner agencies.",
+ about_partners:"MSSD-BARMM, DSWD and MSWO–Shariff Aguak — 4Ps, Walang Gutom, UPLIFT and Social Pension\nMILG-BARMM, PDRRMO & MDRRMO — disaster risk reduction and preparedness\nMunicipal Police Station, Fire Station & AFP — peace and order\nLGU Shariff Aguak, RHU and the Municipal Civil Registrar",
+ about_photo:"",
  leader_name:"Hon. Datukon N. Malaguial", leader_role:"Punong Barangay, Barangay Satan", leader_photo:IMG.edu3,
  leader_bio:"Under his leadership, BLGU-Satan has delivered educational assistance through BBMP, upgraded the barangay office with a computer, printer and projector for the Barangay Satan System, and organized clean-up drives, Barangay Assembly Day and Kapehan at Kuwentuhan kay Kapitan.\nThe barangay works side by side with Sitio and Purok leaders, BPATs, SK officials, the women's and youth sectors, and partner agencies."
 };

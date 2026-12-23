@@ -180,6 +180,7 @@ const S = {
 };
 const SETTING_GROUPS = [
   ["Home page banner",[["hero_title","Headline"],["hero_subtitle","Sub-text","textarea"],["hero_image","Banner photo","image"]]],
+  ["About page — Barangay Profile",[["about_heading","Heading"],["about_text","Profile text (one paragraph per line)","textarea"],["about_partners","Partners in service (one per line)","textarea"],["about_photo","Photo","image"]]],
   ["Punong Barangay section",[["leader_name","Name"],["leader_role","Title"],["leader_bio","Write-up","textarea"],["leader_photo","Photo","image"]]],
   ["Contact details",[["tel","Telephone"],["mobile","Mobile"],["mobile2","Second mobile"],["email","Email","email"],["address","Address","textarea"],["hours","Office hours"],["facebook","Facebook page link","url"]]]
 ];
@@ -316,7 +317,7 @@ async function renderSettings(){
   const { data } = await sb.from("settings").select("*"); const V={}; (data||[]).forEach(r=>V[r.key]=r.value);
   PENDING={};
   $("main").innerHTML=`<div class="ad-head"><div><h1>Site Settings</h1><p>${S.settings.desc}</p></div></div>
-   <form id="sf" class="sgrid">${SETTING_GROUPS.map(([g,fs])=>`<div class="scard"><h3>${g}</h3>${fs.map(([k,l,t])=>field({k,l,t},V[k]??"")).join("")}</div>`).join("")}
+   <form id="sf" class="sgrid">${SETTING_GROUPS.map(([g,fs])=>`<div class="scard"><h3>${g}</h3>${fs.map(([k,l,t])=>field({k,l,t},V[k]??SETTINGS[k]??"")).join("")}</div>`).join("")}
    <div><button class="btn btn-primary" type="submit">Save settings</button></div></form>`;
   $("sf").onsubmit=async e=>{ e.preventDefault(); const f=e.target; f.classList.add("busy");
     try{ const rows=[], old=[];

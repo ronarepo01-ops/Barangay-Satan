@@ -17,16 +17,9 @@
 <section class="block"><div class="wrap split">
   <div class="prose">
     <div class="eyebrow" style="color:var(--green)">Barangay Profile</div>
-    <h2 style="font-size:28px;font-weight:800;margin:6px 0 14px">Sama-sama sa pagbabago</h2>
-    <p>Barangay Satan is one of the 13 barangays of the Municipality of Shariff Aguak (Maganoy), Maguindanao del Sur, BARMM. The Barangay Hall and the Barangay Health Station (Purok) serve as the community's main venues for assemblies, registrations, health sessions and program payouts.</p>
-    <p>Guided by the motto <b>"Participatory · Progressive · People-centered"</b> and the promise of <b>"Serbisyong tapat para sa bawat isa,"</b> the barangay government (BLGU-Satan) works hand in hand with residents, Purok and Sitio leaders, BPATs, SK officials, the women's and youth sectors, and partner agencies.</p>
-    <h3>Partners in service</h3>
-    <ul class="list-check">
-      <li>MSSD-BARMM, DSWD and MSWO–Shariff Aguak — 4Ps, Walang Gutom, UPLIFT and Social Pension</li>
-      <li>MILG-BARMM, PDRRMO & MDRRMO — disaster risk reduction and preparedness</li>
-      <li>Municipal Police Station, Fire Station & AFP — peace and order</li>
-      <li>LGU Shariff Aguak, RHU and the Municipal Civil Registrar</li>
-    </ul>
+    <h2 id="abH" style="font-size:28px;font-weight:800;margin:6px 0 14px"></h2><div id="abText"></div>
+    <h3 id="abPh">Partners in service</h3>
+    <ul class="list-check" id="abPartners"></ul>
   </div>
   <img src="" id="abImg" alt="" style="aspect-ratio:4/5;object-fit:cover;width:100%">
 </div></section>
@@ -61,7 +54,10 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/db.js"></script>
 <script src="assets/js/main.js"></script>
-<script>onData(()=>{document.getElementById("abImg").src=pickImg("flag1");
+<script>onData(()=>{document.getElementById("abImg").src=SETTINGS.about_photo||pickImg("flag1");
+const NL=String.fromCharCode(10);document.getElementById("abH").textContent=SETTINGS.about_heading||"";
+document.getElementById("abText").innerHTML=String(SETTINGS.about_text||"").split(NL).filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join("");
+const PL=String(SETTINGS.about_partners||"").split(NL).filter(x=>x.trim());document.getElementById("abPartners").innerHTML=PL.map(x=>`<li>${esc(x)}</li>`).join("");document.getElementById("abPh").style.display=PL.length?"":"none";
 document.getElementById("sitios").innerHTML=SITIOS.map((x,i)=>`<div class="sitio"><i>${i+1}</i><div><b>${esc(x.name)}</b><small>${esc(x.note)}</small></div></div>`).join("")+`<div class="sitio"><i>✦</i><div><b>BHS-Satan (Purok)</b><small>Barangay Health Station & main venue</small></div></div>`;
 document.getElementById("offs").innerHTML=OFFICIALS.map((o,i)=>`<div class="person ${i===0?"lead":""}">${o.photo?`<div class="av" style="background:url('${o.photo}') center/cover"></div>`:`<div class="av">${esc(initials(o.name))}</div>`}<b>${esc(o.name)}</b><small>${esc(o.position)}</small></div>`).join("");
 });</script>
