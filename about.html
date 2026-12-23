@@ -39,14 +39,12 @@
   <img src="assets/img/seal.png" alt="Barangay Satan Official Seal" style="max-width:380px;margin:0 auto">
   <div class="prose">
     <div class="eyebrow" style="color:var(--green)">Official Seal</div>
-    <h2 style="font-size:28px;font-weight:800;margin:6px 0 14px">A seal rooted in the land</h2>
-    <p>The official seal of Barangay Satan shows the crescent moon and two stars framing four scenes of local livelihood — banana, coconut and corn farming, and a farmer planting rice — reflecting a community built on agriculture and faith.</p>
-    <p>Its green and yellow colors carry through this website as the barangay's identity.</p>
+    <h2 id="sealH" style="font-size:28px;font-weight:800;margin:6px 0 14px"></h2><div id="sealT"></div>
   </div>
 </div></section>
 
 <section class="block"><div class="wrap">
-  <div class="memoriam"><p>Inna lillahi wa inna ilayhi rajiun</p><p style="margin-top:10px">In loving memory of</p><b>Barangay Kagawad Theng Montawal Omar</b><b>Hadja Zubaina Namli Abdulrahman-Malaguial</b></div>
+  <div class="memoriam" id="memo"></div>
 </div></section>
 <div id="foot"></div>
 <script src="assets/js/vendor/supabase.js"></script>
@@ -58,6 +56,10 @@
 const NL=String.fromCharCode(10);document.getElementById("abH").textContent=SETTINGS.about_heading||"";
 document.getElementById("abText").innerHTML=String(SETTINGS.about_text||"").split(NL).filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join("");
 const PL=String(SETTINGS.about_partners||"").split(NL).filter(x=>x.trim());document.getElementById("abPartners").innerHTML=PL.map(x=>`<li>${esc(x)}</li>`).join("");document.getElementById("abPh").style.display=PL.length?"":"none";
+document.getElementById("sealH").textContent=SETTINGS.seal_heading||"";
+document.getElementById("sealT").innerHTML=String(SETTINGS.seal_text||"").split(NL).filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join("");
+const MN=String(SETTINGS.memoriam_names||"").split(NL).filter(x=>x.trim());const memo=document.getElementById("memo");
+if(MN.length){memo.innerHTML=`<p>${esc(SETTINGS.memoriam_intro||"")}</p><p style="margin-top:10px">In loving memory of</p>${MN.map(x=>`<b>${esc(x)}</b>`).join("")}`;}else{memo.closest("section").style.display="none";}
 document.getElementById("sitios").innerHTML=SITIOS.map((x,i)=>`<div class="sitio"><i>${i+1}</i><div><b>${esc(x.name)}</b><small>${esc(x.note)}</small></div></div>`).join("")+`<div class="sitio"><i>✦</i><div><b>BHS-Satan (Purok)</b><small>Barangay Health Station & main venue</small></div></div>`;
 document.getElementById("offs").innerHTML=OFFICIALS.map((o,i)=>`<div class="person ${i===0?"lead":""}">${o.photo?`<div class="av" style="background:url('${o.photo}') center/cover"></div>`:`<div class="av">${esc(initials(o.name))}</div>`}<b>${esc(o.name)}</b><small>${esc(o.position)}</small></div>`).join("");
 });</script>
