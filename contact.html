@@ -17,11 +17,14 @@
 <section class="block"><div class="wrap split" style="align-items:stretch">
   <div>
     <div class="contact-list" id="cl"></div>
-    <form class="msg panel" style="margin-top:22px" onsubmit="event.preventDefault();sendMsg(this)">
+    <form class="msg panel" id="msgForm" style="margin-top:22px" onsubmit="event.preventDefault();sendMsg(this)">
       <h2 style="font-size:18px">Send a message</h2>
-      <div class="two"><input name="n" placeholder="Your name" required><input name="p" placeholder="Mobile number"></div>
-      <textarea name="m" rows="4" placeholder="Your message or concern" required></textarea>
-      <button class="btn btn-primary" type="submit">Send via Email</button>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:-4px">Your message goes straight to the barangay office.</p>
+      <div class="two"><input name="n" placeholder="Your name" required maxlength="80"><input name="p" placeholder="Mobile number" maxlength="20"></div>
+      <textarea name="m" rows="4" placeholder="Your message or concern" required maxlength="2000"></textarea>
+      <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
+      <button class="btn btn-primary" type="submit">Send message</button>
+      <div id="msgStatus" style="font-size:14px;font-weight:600"></div>
     </form>
   </div>
   <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Barangay+Satan,+Shariff+Aguak,+Maguindanao+del+Sur&z=13&output=embed"></iframe>
@@ -39,7 +42,14 @@ document.getElementById("cl").innerHTML=`<div><small>Address</small><b>${esc(CON
 <div><small>Email</small><a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></div>
 <div><small>Facebook / Messenger</small><a href="${esc(FB)}" target="_blank" rel="noopener">Barangay Satan ↗</a></div>
 <div><small>Hours</small><b>${esc(CONTACT.hours)}</b></div>`;
-function sendMsg(f){location.href=`mailto:${CONTACT.email}?subject=${encodeURIComponent("Message from "+f.n.value)}&body=${encodeURIComponent(f.m.value+"\n\n"+f.n.value+" "+f.p.value)}`;}
+window.sendMsg=async function(f){const st=document.getElementById("msgStatus");if(f.website.value)return;
+  const btn=f.querySelector("button");btn.disabled=true;btn.textContent="Sending…";st.textContent="";
+  try{ if(!sb) throw new Error("offline");
+    const {error}=await sb.from("messages").insert({name:f.n.value.trim(),phone:f.p.value.trim()||null,message:f.m.value.trim()});
+    if(error) throw error;
+    f.reset();st.style.color="var(--green)";st.textContent="Salamat po! Natanggap na ng barangay ang inyong mensahe.";
+  }catch(e){ st.style.color="#b42318";st.innerHTML=`Hindi naipadala. Pakitawagan po ang <a href="${tel(CONTACT.tel)}">${esc(CONTACT.tel)}</a> o mag-message sa <a href="${esc(FB)}" target="_blank" rel="noopener">Facebook</a>.`; }
+  btn.disabled=false;btn.textContent="Send message";}
 });</script>
 </body>
 </html>

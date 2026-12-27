@@ -124,6 +124,9 @@ function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); c
 /* ---------- what the barangay can manage ---------- */
 const TYPES={announcement:"Announcement",activity:"Activity",advisory:"Advisory"};
 const S = {
+  messages:{ label:"Messages", one:"message", group:"Inbox", table:"messages", order:["created_at",false], inbox:1,
+    desc:"Messages sent by residents from the Contact page.",
+    title:r=>r.name, sub:r=>[r.phone, new Date(r.created_at).toLocaleString("en-PH",{dateStyle:"medium",timeStyle:"short"})].filter(Boolean).join(" · "), fields:[] },
   posts:{ label:"Announcements", one:"announcement", group:"Content", table:"posts", order:["post_date",false], img:"image_url",
     desc:"Pasabot, activities and advisories shown on the Home and Announcements pages.",
     title:r=>r.title, sub:r=>`${TYPES[r.type]||r.type} · ${r.post_date}`,
@@ -225,7 +228,15 @@ async function go(k){
   ROWS=data; renderList();
 }
 function renderList(q=""){
-  const s=S[CUR]; const total=Object.values(COUNTS).reduce((a,b)=>a+b,0);
+  const s=S[CUR]; const total=Object.entries(COUNTS).filter(([k])=>k!=="messages").reduce((a,[,b])=>a+b,0);
+  if(s.inbox){
+    const list=ROWS.filter(r=>(r.name+" "+r.message+" "+(r.phone||"")).toLowerCase().includes(q.toLowerCase()));
+    $("main").innerHTML=`<div class="ad-head"><div><h1>Messages</h1><p>${s.desc}</p></div><div class="tools"><input id="q" placeholder="Search…" value="${esc(q)}"></div></div>
+    <div class="rows">${list.length?list.map(r=>`<div class="r noth" style="align-items:start"><div><b>${esc(r.name)}${r.is_read?"":` <span class="tag" style="margin-left:6px">New</span>`}</b><small>${esc(s.sub(r))}${r.phone?` · <a class="link" href="tel:${esc(String(r.phone).replace(/[^\d+]/g,""))}">Call</a>`:""}</small><p style="margin-top:8px;font-size:14px;white-space:pre-line">${esc(r.message)}</p></div>
+      <div class="acts">${r.is_read?"":`<button onclick="markRead('${r.id}')">Mark as read</button>`}<button class="del" onclick="del('${r.id}')">Delete</button></div></div>`).join(""):`<div class="empty">No messages yet.</div>`}</div>`;
+    const qi=$("q"); qi.oninput=()=>{ const v=qi.value; renderList(v); const n=$("q"); n.focus(); n.setSelectionRange(v.length,v.length); };
+    return;
+  }
   const list=ROWS.filter(r=>(s.title(r)+" "+(s.sub(r)||"")).toLowerCase().includes(q.toLowerCase()));
   const seed = total===0 ? `<div class="seed"><span><b>The website database is empty.</b> Import the starting content from the Facebook page (announcements, photos, programs, officials, hotlines).</span><button class="btn btn-primary" onclick="seed(this)">Import content</button></div>` : "";
   const acts = r => `<div class="acts"><button onclick="edit('${r.id}')">Edit</button>${s.img?`<button onclick="replacePhoto('${r.id}')">${r[s.img]?"Replace photo":"Add photo"}</button>`:""}<button class="del" onclick="del('${r.id}')">Delete</button></div>`;
@@ -305,6 +316,7 @@ async function save(e){
     closeDr(); toast(EDIT?"Changes saved":"Added"); await counts(); go(CUR);
   }catch(err){ toast(err.message); f.classList.remove("busy"); }
 }
+async function markRead(id){ const { error } = await sb.from("messages").update({is_read:true}).eq("id",id); if(error) return toast(error.message); go(CUR); }
 async function del(id){
   const s=S[CUR], r=ROWS.find(x=>x.id===id);
   if(!confirm(`Delete “${s.title(r)}”? This cannot be undone.`)) return;

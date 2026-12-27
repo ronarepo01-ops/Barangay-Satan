@@ -233,7 +233,8 @@ body{font-size:15px}
 .eyebrow::before{content:"";width:22px;height:2px;background:currentColor;opacity:.8}
 .hero{min-height:620px;display:flex;align-items:center}
 .hero .bg{opacity:1;filter:saturate(.85)}
-.hero .bg::after{background:linear-gradient(100deg,rgba(13,48,27,.96) 0%,rgba(13,48,27,.88) 45%,rgba(13,48,27,.55) 100%)}
+.hero .bg::after{background:linear-gradient(100deg,rgba(13,48,27,.80) 0%,rgba(13,48,27,.58) 50%,rgba(13,48,27,.18) 100%)}
+.hero h1,.hero p.lead,.hero .id{text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .hero .wrap{grid-template-columns:1.1fr .9fr;width:100%;padding-top:72px;padding-bottom:96px}
 .hero .id{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 .hero .id img{width:64px;height:64px}
