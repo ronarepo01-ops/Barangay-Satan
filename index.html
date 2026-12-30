@@ -33,12 +33,7 @@
   <div class="news"><div id="nBig"></div><div class="side" id="nSide"></div></div>
 </div></section>
 
-<div class="wrap"><div class="nums">
-  <div><b>5</b><span>Sitios served</span></div>
-  <div><b>₱20K</b><span>Educational aid per student (BBMP)</span></div>
-  <div><b>10</b><span>Emergency hotlines</span></div>
-  <div><b>1 of 13</b><span>Barangays of Shariff Aguak</span></div>
-</div></div>
+<div class="wrap"><div class="nums" id="nums"></div></div>
 
 <section class="block"><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow">Programs & Services</div><h2>Serbisyo para sa ka-barangay</h2><p>Programs the barangay brings closer to every household, with national and regional partners.</p></div><a class="link" href="programs.html">See all programs →</a></div>
@@ -69,6 +64,8 @@
 <script src="assets/js/db.js"></script>
 <script src="assets/js/main.js"></script>
 <script>onData(()=>{
+const NS=[1,2,3,4].map(i=>[SETTINGS["stat"+i+"_value"],SETTINGS["stat"+i+"_label"]]).filter(([v])=>v&&String(v).trim());
+const numsEl=document.getElementById("nums");if(NS.length){numsEl.style.setProperty("--n",NS.length);numsEl.innerHTML=NS.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l||"")}</span></div>`).join("");}else{numsEl.parentElement.style.display="none";}
 document.getElementById("heroBg").style.backgroundImage=`url('${SETTINGS.hero_image}')`;
 const ht=SETTINGS.hero_title||"";const cut=ht.lastIndexOf("Barangay Satan");document.getElementById("heroH").innerHTML=cut>=0?esc(ht.slice(0,cut))+"<em>"+esc(ht.slice(cut))+"</em>":esc(ht);
 document.getElementById("heroP").textContent=SETTINGS.hero_subtitle||"";
