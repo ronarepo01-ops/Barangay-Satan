@@ -277,7 +277,7 @@ body{font-size:15px}
 .nrow h4{font-size:15px;line-height:1.4;margin:5px 0 0;transition:.15s}
 
 /* numbers */
-.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(var(--n,4),1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .nums div{padding:34px 28px;border-right:1px solid var(--line)}
 .nums div:last-child{border-right:0}
 .nums b{font-size:38px;font-weight:800;color:var(--green);line-height:1;letter-spacing:-1px}
